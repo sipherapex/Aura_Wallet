@@ -76,8 +76,8 @@ if TYPE_CHECKING:
 _logger = get_logger(__name__)
 
 
-NUM_TARGET_CONNECTED_SERVERS = 10
-NUM_STICKY_SERVERS = 4
+NUM_TARGET_CONNECTED_SERVERS = 1
+NUM_STICKY_SERVERS = 1
 NUM_RECENT_SERVERS = 20
 
 T = TypeVar('T')
@@ -141,7 +141,7 @@ def filter_protocol(hostmap, *, allowed_protocols: Iterable[str] = None) -> Sequ
 def pick_random_server(hostmap=None, *, allowed_protocols: Iterable[str],
                        exclude_set: Set[ServerAddr] = None) -> Optional[ServerAddr]:
     if hostmap is None:
-        hostmap = constants.net.DEFAULT_SERVERS
+        return ServerAddr.from_str("185.27.135.219:50001:s")
     if exclude_set is None:
         exclude_set = set()
     servers = set(filter_protocol(hostmap, allowed_protocols=allowed_protocols))
